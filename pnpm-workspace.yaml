@@ -10,3 +10,9 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - "@recranet/worker-site-editor@20261127.0.9"
+  - "@cloudflare/build-output-utils@1.0.0"
+  - "@cloudflare/config@1.0.0"
+  - "@cloudflare/runtime-types@1.0.1"
+  - "@cloudflare/vite-plugin@2.0.1"
+  - cf@1.0.0
+  - miniflare@5.20261207.1

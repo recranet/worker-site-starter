@@ -2,6 +2,10 @@
 
 Each change names the files it touches, so a site can diff just those (README, "Taking over fixes").
 
+## 2026-12-09
+
+- `cf` 1.0.0 (stable) instead of `1.0.0-rc.4`, and `@cloudflare/vite-plugin` 2.0.1 instead of `2.0.0-rc.4`, so both resolve the same companions: `@cloudflare/config` and `@cloudflare/build-output-utils` 1.0.0, `@cloudflare/runtime-types` 1.0.1, `miniflare` 5.20261207.1. No code or config changes; `pnpm check`, the build and `cf deploy --prebuilt --dry-run` pass unchanged. cf 1.0.0 needs Node `^22.23.0 || ^24.22.0 || ^26.12.0`; the starter's `engines` (`^26.12.0`) already fits. A site taking this over bumps both in `package.json`, runs `pnpm install` (pnpm adds the `minimumReleaseAgeExclude` entries while the releases are under a day old) and `pnpm dedupe`. `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`.
+
 ## 2026-11-27
 
 - `@recranet/worker-site-editor` 20261127.0.9: the built-in image and gallery render plain markup (`<figure class="editor-image">`, `<div class="gallery">` with `<a data-gallery>`) without Tailwind classes, and `text.page()` has no default column. `src/styles/app.css` styles `.editor-image` and `.gallery` with the old look; `src/editor.ts` passes the old column (`container`, `article max-w-3xl`) as `column` and the auth env values as they are, without the ternary and `?? ""`. The Dutch admin paths no longer redirect. No migrations. `src/editor.ts`, `src/styles/app.css`, `package.json`, `pnpm-workspace.yaml`.
