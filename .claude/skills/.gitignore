@@ -1,0 +1,8 @@
+# pnpm
+/cf-cli
+/cloudflare
+/durable-objects
+/web-perf
+/workers-best-practices
+/workers-development
+# pnpm end

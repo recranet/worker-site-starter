@@ -16,3 +16,17 @@ minimumReleaseAgeExclude:
   - "@cloudflare/vite-plugin@2.0.1"
   - cf@1.0.0
   - miniflare@5.20261207.1
+
+# Cloudflare's agent skills, which `pnpm install` links into .claude/skills.
+# The commit is in pnpm-lock.yaml.
+permissions:
+  '@cloudflare/skills@git+https://github.com/cloudflare/skills.git':
+    skills:
+      - cf-cli
+      - cloudflare
+      - durable-objects
+      - web-perf
+      - workers-best-practices
+      - workers-development
+skills:
+  dirs: [.claude/skills]
